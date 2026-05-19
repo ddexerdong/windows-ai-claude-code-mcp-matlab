@@ -13,7 +13,17 @@
 | https://github.com/matlab/simulink-agentic-toolkit | Simulink Agentic Toolkit 安装、初始化、验证流程 |
 | https://ww2.mathworks.cn/products/simulink-agentic-toolkit.html | MathWorks 产品页，确认 Simulink Agentic Toolkit 的官方定位 |
 
-## 1. 先确认本机 MATLAB / Simulink 可用
+## 1. 先选路线
+
+| 你的目标 | 推荐做法 |
+|---|---|
+| 只让 Claude Code 运行 MATLAB 代码和 `.m` 文件 | 看第 3 节，手动接 MATLAB MCP Core Server |
+| 让 Claude Code 读取和分析 Simulink 模型 | 看第 4 节，优先用 `setupAgenticToolkit("install")` 自动接入 |
+| 自动接入失败 | 看第 4.3 节的手动兜底命令 |
+
+一句话建议：如果目标包含 Simulink，优先走 Simulink Agentic Toolkit 的自动安装流程，不要先手动折腾 MATLAB MCP。
+
+## 2. 先确认本机 MATLAB / Simulink 可用
 
 PowerShell 或 CMD：
 
@@ -37,11 +47,11 @@ matlab -batch "disp(license('test','Simulink'))"
 C:\Program Files\MATLAB\R2024b\bin
 ```
 
-## 2. 方案 A：只接 MATLAB MCP Core Server
+## 3. 只接 MATLAB MCP Core Server
 
 适合：你只想先让 Claude Code 能运行 MATLAB 代码、运行 `.m` 文件、检测 toolbox。
 
-### 2.1 下载 MATLAB MCP Core Server
+### 3.1 下载 MATLAB MCP Core Server
 
 从官方 GitHub Release 下载 Windows binary：
 
@@ -61,7 +71,7 @@ C:\AI-Tools\MathWorks-MCP\matlab-mcp-core-server-win64.exe
 - MATLAB MCP Core Server 支持最近五年的 MATLAB 版本。
 - MATLAB 建议加入系统 PATH。
 
-### 2.2 添加到 Claude Code
+### 3.2 添加到 Claude Code
 
 PowerShell 或 CMD：
 
@@ -93,7 +103,7 @@ claude mcp add --transport stdio matlab -- "C:\AI-Tools\MathWorks-MCP\matlab-mcp
 claude mcp remove matlab
 ```
 
-### 2.3 验证 MATLAB MCP
+### 3.3 验证 MATLAB MCP
 
 重启 Claude Code，然后问：
 
@@ -123,11 +133,11 @@ MATLAB MCP 官方内置工具主要包括：
 - `run_matlab_file`
 - `run_matlab_test_file`
 
-## 3. 方案 B：接 Simulink Agentic Toolkit
+## 4. 接 Simulink Agentic Toolkit
 
 适合：你要 Claude Code 读取、查询、分析 Simulink 模型。官方更推荐这个自动流程，因为它会帮你下载 MCP server binary、toolkit 文件，并引导配置 coding agent。
 
-### 3.1 前提
+### 4.1 前提
 
 必须满足：
 
@@ -141,7 +151,7 @@ MATLAB MCP 官方内置工具主要包括：
 - Simulink Test：只有 `model_test` 需要。
 - Stateflow、Simscape、System Composer：看模型是否用到。
 
-### 3.2 安装 Simulink Agentic Toolkit
+### 4.2 安装 Simulink Agentic Toolkit
 
 1. 到官方 GitHub Release 下载：
 
@@ -171,7 +181,7 @@ setupAgenticToolkit("configure")
 setupAgenticToolkit("update")
 ```
 
-### 3.3 接入 Claude Code
+### 4.3 接入 Claude Code
 
 `setupAgenticToolkit("install")` 运行过程中会引导配置 coding agent。接入 Claude Code 时，按提示选择或填写 Claude Code。
 
@@ -225,7 +235,7 @@ claude mcp add --transport stdio matlab -- "C:\Users\<你的用户名>\.matlab\a
 请列出当前可用的 Simulink / MATLAB MCP 工具，并说明是否能读取当前打开的 Simulink 模型。
 ```
 
-### 3.4 初始化 Simulink Toolkit
+### 4.4 初始化 Simulink Toolkit
 
 打开 MATLAB，运行：
 
@@ -241,7 +251,7 @@ addpath("C:\Users\<你的用户名>\.matlab\agentic-toolkits\simulink")
 satk_initialize
 ```
 
-## 4. 验证 Simulink 是否接通
+## 5. 验证 Simulink 是否接通
 
 在 MATLAB 里打开一个模型。官方示例写法：
 
@@ -285,9 +295,9 @@ Simulink Agentic Toolkit 官方 MCP tools 包括：
 - `model_query_params`：查参数。
 - `model_resolve_params`：解析 workspace 变量实际值。
 
-## 5. 最小排错
+## 6. 最小排错
 
-### MATLAB MCP 不通
+### 6.1 MATLAB MCP 不通
 
 先查：
 
@@ -305,7 +315,7 @@ claude mcp add --transport stdio matlab -- "C:\AI-Tools\MathWorks-MCP\matlab-mcp
 - 路径有空格但没加引号。
 - MATLAB license 不可用。
 
-### Simulink Toolkit 不通
+### 6.2 Simulink Toolkit 不通
 
 先查：
 
@@ -330,7 +340,7 @@ open_system("f14")
 - MATLAB 里没有打开任何 Simulink 模型。
 - Toolkit 没有初始化。
 
-## 6. 你实际交付时只需要截图这些
+## 7. 你实际交付时只需要截图这些
 
 - `where matlab`
 - `matlab -batch "disp('MATLAB OK')"`

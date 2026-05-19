@@ -6,7 +6,33 @@
 
 本项目只包含教程、脚本式命令说明、检查清单和配置说明，不包含真实 API Key，不执行安装命令，也不提供 MATLAB/Simulink 授权。
 
-## 2. 文档列表
+## 2. 快速入口
+
+如果你的目标只是把 MATLAB / Simulink 接到 Claude Code，优先看这一份：
+
+[MATLAB MCP + Simulink Agentic Toolkit 安装与验证极简版](docs/matlab_simulink_mcp_install_verify_quick_zh.md)
+
+最短路线：
+
+```text
+确认 MATLAB / Simulink 可用
+        ↓
+安装 agenticToolkitInstaller.mltbx
+        ↓
+MATLAB 中运行 setupAgenticToolkit("install")
+        ↓
+按提示选择 Claude Code
+        ↓
+重启 Claude Code 并验证 MATLAB / Simulink
+```
+
+如果只接 MATLAB，不接 Simulink，可手动添加 MATLAB MCP Core Server：
+
+```powershell
+claude mcp add --transport stdio matlab -- "C:\path\to\matlab-mcp-core-server-win64.exe"
+```
+
+## 3. 文档列表
 
 | 文件 | 用途 |
 |---|---|
@@ -16,20 +42,29 @@
 | [docs/customer_delivery_checklist_zh.md](docs/customer_delivery_checklist_zh.md) | 客户交付验收清单、截图清单和售后边界 |
 | [docs/troubleshooting_zh.md](docs/troubleshooting_zh.md) | 按模块排查 Claude Code、CC Switch、模型 API、MATLAB、MCP、Simulink Toolkit 问题 |
 
-## 3. 推荐部署顺序
+## 4. 推荐部署顺序
+
+### 路线 A：只做 MATLAB / Simulink MCP
+
+1. 确认 Claude Code 已可用。
+2. 确认 MATLAB 和 Simulink 已安装并授权。
+3. 安装 MathWorks 官方 Simulink Agentic Toolkit。
+4. 在 MATLAB 中运行 `setupAgenticToolkit("install")`。
+5. 按提示选择 Claude Code。
+6. 打开 Simulink 示例模型。
+7. 在 Claude Code 中验证能读取当前模型结构。
+
+### 路线 B：完整客户交付包
 
 1. 安装 Git for Windows。
 2. 安装 Claude Code。
 3. 安装 CC Switch 或等效模型切换工具。
 4. 配置 DeepSeek/Qwen/GLM/Kimi 等客户指定 Provider。
 5. 验证 Claude Code 能正常回复。
-6. 确认 MATLAB 和 Simulink 已安装并授权。
-7. 下载并配置 MathWorks 官方 MATLAB MCP Core Server。
-8. 在 Claude Code 中验证 MATLAB MCP。
-9. 安装并初始化 MathWorks 官方 Simulink Agentic Toolkit。
-10. 打开 Simulink 示例模型，在 Claude Code 中验证模型读取能力。
+6. 按路线 A 接入 MATLAB / Simulink。
+7. 按交付清单截图验收。
 
-## 4. 验收流程
+## 5. 验收流程
 
 最小验收命令：
 
@@ -58,7 +93,7 @@ setupAgenticToolkit("configure")
 open_system("f14")
 ```
 
-## 5. 安全提醒
+## 6. 安全提醒
 
 - 不要在任何文档中写入真实 API Key。
 - 不要上传密钥、账号信息、许可证截图到 GitHub。
@@ -67,7 +102,7 @@ open_system("f14")
 - 给客户截图时必须遮挡密钥。
 - MATLAB/Simulink 的授权与合法使用由客户负责。
 
-## 6. 售后边界
+## 7. 售后边界
 
 - 包含基础环境部署说明、验证流程、故障定位建议。
 - 不包含 MATLAB 正版授权购买。
@@ -77,7 +112,7 @@ open_system("f14")
 - 不包含第三方 API 费用。
 - 不保证所有国产模型都能完整替代 Claude 官方模型。
 
-## 7. 官方链接
+## 8. 官方链接
 
 | 网站 | 用途 |
 |---|---|
